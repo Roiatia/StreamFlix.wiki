@@ -1,4 +1,3 @@
-# Page 1 - Project Overview
 
 # StreamFlix - Project Overview
 
