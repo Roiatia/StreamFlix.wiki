@@ -1,4 +1,3 @@
-# Page 3 - Technologies Used
 
 # StreamFlix - Technologies Used
 
