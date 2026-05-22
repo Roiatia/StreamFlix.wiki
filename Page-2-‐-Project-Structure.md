@@ -1,4 +1,3 @@
-# Page 2 - Project Structure
 
 # StreamFlix - Project Structure
 
