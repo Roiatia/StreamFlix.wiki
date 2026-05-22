@@ -1,4 +1,4 @@
-# Page 4 - Development Stage 1: Initial Project Setup
+
 
 # Stage 1 - Initial Project Setup
 
