@@ -1,5 +1,6 @@
 Welcome to the StreamFlix wiki!
 
+<p>
  __        __   _                            _____         ____  _                            _____ _ _      
  \ \      / /__| | ___ ___  _ __ ___   ___ |_   _|__     / ___|| |_ _ __ ___  __ _ _ __ ___ |  ___| (_)_  __
   \ \ /\ / / _ \ |/ __/ _ \| '_ ` _ \ / _ \  | |/ _ \    \___ \| __| '__/ _ \/ _` | '_ ` _ \| |_  | | \ \/ /
@@ -11,5 +12,5 @@ Welcome to the StreamFlix wiki!
   \ \ /\ / /| | |/ / | |
    \ V  V / | |   <| | |
     \_/\_/  |_|_|\_\_|_|
-
+</p>
 <img width="1280" height="720" alt="ig_05dec9e767df574b016a108d004e24819191e2a79970487076" src="https://github.com/user-attachments/assets/ed384ccf-d92e-4d99-8b24-46182567ef9f" />
