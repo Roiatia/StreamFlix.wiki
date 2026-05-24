@@ -1,60 +1,61 @@
-```md
-
-
-# Stage 4 - Profile Selection Screen
 
 ## What Was Done
 
 A profile selection screen was added after login.
 
-This screen asks:
+The screen asks:
 
 ```text
 Who's Watching?
 ```
 
-It includes multiple profiles:
+It allows the user to select an existing profile or add a new one.
 
-- Roi
-- Dan
-- Guest
-- Add Profile
+## Main Files
 
-## Main File
+- `UserScreen.html`
+- `css/users.css`
+- `js/profiles.js`
+- `data/personas.json`
+
+## How Profiles Work Now
+
+In the simplified version, profiles are no longer written manually inside `UserScreen.html`.
+
+Instead, the page loads profiles from the server:
 
 ```text
-UserScreen.html
+GET /api/personas
 ```
 
-## Styling File
+Then `js/profiles.js` creates the profile cards dynamically in the browser.
+
+## Why This Is Better
+
+This structure is cleaner because the HTML page only contains the container for the profiles.  
+The actual profile data is stored separately in `data/personas.json`.
+
+This makes it easier to add, remove, or change profiles without editing the HTML layout.
+
+## Add Profile Feature
+
+The Add Profile button now opens a Bootstrap modal.
+
+The user can enter a new profile name, and the frontend sends it to the server:
 
 ```text
-css/users.css
+POST /api/personas
 ```
 
-## Why a Profile Selection Screen Was Added
+The server validates the name, creates a new persona object, stores it in memory, and returns it to the frontend.  
+The frontend then adds the new profile card to the screen immediately.
 
-Streaming platforms commonly support multiple users under the same account.  
-Adding profiles allowed the project to simulate a more realistic streaming experience.
+## Why Query Parameters Are Still Used
 
-It also made it possible to later add personalized data for each user.
-
-## Why Profile Links Use Query Parameters
-
-Each profile link sends the selected persona to the main dashboard using a URL query parameter.
-
-Example:
+When a user selects a profile, the selected persona is passed to the dashboard through the URL:
 
 ```text
 interface.html?persona=roi
 ```
 
-This approach was used because it is simple and does not require a database or backend user system.
-
-The main dashboard can read the selected profile from the URL and load the correct profile state.
-
-## Why Avatar Cards Were Used
-
-Avatar cards make the selection screen visual and familiar.  
-They are easy to understand and match the experience users expect from streaming services.
-```
+The dashboard reads this value and uses it to request the correct content and localStorage state.
