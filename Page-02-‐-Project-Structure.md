@@ -1,7 +1,6 @@
 
-# StreamFlix - Project Structure
 
-## Folder Structure
+## Current Project Structure
 
 ```text
 StreamFlix/
@@ -12,13 +11,19 @@ StreamFlix/
 │
 ├── js/
 │   ├── login.js
+│   ├── profiles.js
 │   ├── content.js
 │   ├── nav.js
 │   └── search.js
 │
+├── data/
+│   ├── content.json
+│   └── personas.json
+│
 ├── images/
 │   ├── S-icon.png
 │   ├── LoginScreenBack.png
+│   ├── HomeScreen.png
 │   └── screenshots/
 │
 ├── content-images/
@@ -28,4 +33,6 @@ StreamFlix/
 ├── interface.html
 ├── server.js
 ├── package.json
+├── package-lock.json
 └── README.md
+```
