@@ -1,69 +1,72 @@
-```md
-
-# Stage 6 - Content Catalog
 
 ## What Was Done
 
-A content catalog was created in JavaScript.
+A content catalog was created for movies, TV shows, and games.
+
+In the simplified version, the catalog is stored in:
+
+```text
+data/content.json
+```
+
+## Main Files
+
+- `data/content.json`
+- `js/content.js`
+- `server.js`
+
+## Content Object Structure
 
 Each content item includes:
 
-- ID
-- Title
-- Type
-- Genre
-- Year
-- Rating
-- Language
-- Description
-- Image path
+- `id`
+- `title`
+- `type`
+- `genre`
+- `year`
+- `rating`
+- `language`
+- `description`
+- `img`
+- `personas`
 
-## Main File
+Example:
 
-```text
-js/content.js
-```
-
-## Example Data Structure
-
-```js
+```json
 {
-  id: 1,
-  title: "Stranger Things",
-  type: "TV Show",
-  genre: "sci-fi",
-  year: 2016,
-  rating: "TV-14",
-  language: "English",
-  description: "A group of kids uncover supernatural mysteries in their small town.",
-  img: "../content-images/StrangerThings.png"
+  "id": 1,
+  "title": "Stranger Things",
+  "type": "TV Show",
+  "genre": "sci-fi",
+  "year": 2016,
+  "rating": "TV-14",
+  "language": "English",
+  "description": "A group of kids uncover supernatural mysteries in their small town.",
+  "img": "/content-images/StrangerThings.png",
+  "personas": ["roi", "dan", "guest"]
 }
 ```
 
-## Why an Array of Objects Was Used
+## Why the Catalog Was Moved to JSON
 
-An array of objects was used because each title has multiple properties.  
-This structure makes it easy to filter, sort, search, and render content.
+The catalog was moved out of JavaScript to simplify the frontend code.
 
-For example:
+This creates a cleaner separation:
 
-- Filter by type.
-- Filter by genre.
-- Search by title.
-- Group by language.
-- Display title metadata.
-- Load the correct image.
+- JSON stores the data.
+- JavaScript renders the UI.
+- Express controls which data is returned.
 
-## Why Each Item Has an `id`
+## Persona-Based Content
 
-Each content item has a unique `id`.
+Each content item has a `personas` array.
 
-The ID is used for:
+This allows the server to return only the titles that belong to the selected profile.
 
-- Tracking watched titles.
-- Tracking liked titles.
-- Saving titles to My List.
-- Updating buttons for the correct content item.
+Example:
 
-Using IDs is better than using titles because titles can change or contain spaces and special characters.
+```text
+/api/content?persona=roi
 ```
+
+This makes the dashboard feel more personalized.
