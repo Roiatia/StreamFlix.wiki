@@ -1,64 +1,50 @@
-## Separation of Responsibilities
 
-The project separates the code by responsibility:
+## Separation of Data and Logic
 
-- HTML handles structure.
-- CSS handles visual design.
-- JavaScript handles frontend behavior.
-- Express handles backend routing and authentication.
+The project was simplified by moving data into JSON files.
 
-This separation makes the project easier to understand, debug, and maintain.
+Instead of keeping all content and profiles inside JavaScript or HTML, the project now uses:
 
-## Why Multiple JavaScript Files Were Used
+- `data/content.json`
+- `data/personas.json`
 
-The JavaScript code is split into several files:
+This makes the frontend code smaller and easier to understand.
 
-- `login.js`
-- `content.js`
-- `nav.js`
-- `search.js`
+## Why JSON Files Were Used
 
-This avoids one large JavaScript file and makes each file responsible for a specific part of the app.
+JSON is a good choice for simple structured data.
 
-## Why Content Is Stored in JavaScript
+It is readable, easy to edit, and works naturally with JavaScript and Node.js.
 
-The content catalog is stored as a JavaScript array because the project does not use a database.
+## Why API Routes Were Added
 
-This was appropriate because:
+The frontend no longer reads data directly from static files.
 
-- The catalog is limited.
-- The project is educational.
-- The data can be filtered directly in the browser.
-- It keeps the project simple.
+Instead, it requests data from the server.
 
-## Why Helper Functions Were Used
+This gives the server control over:
 
-Helper functions were used to avoid duplicated code.
+- Which profiles are returned.
+- Which content belongs to each persona.
+- Whether the user is authenticated.
+- Whether a new profile name is valid.
 
-Examples:
+## Why `profiles.js` Was Added
 
-- `escapeHtml()`
-- `renderCard()`
-- `renderRow()`
-- `getPersonaState()`
-- `savePersonaState()`
+`profiles.js` handles the profile screen logic.
 
-This makes the code easier to update.
+It is responsible for:
 
-For example, if the card design changes, the developer can update `renderCard()` instead of editing many different HTML sections.
+- Fetching personas.
+- Creating profile cards.
+- Opening the Add Profile modal.
+- Sending new profile data to the server.
+- Displaying validation errors.
 
-## Why `escapeHtml()` Was Added
+This keeps profile logic separate from content rendering logic.
 
-The `escapeHtml()` function helps prevent unsafe HTML from being inserted into the page.
+## Why Content Is Filtered on the Server
 
-This is important when rendering dynamic content.
+The server filters content by persona before returning it to the frontend.
 
-Even though the current content is controlled by the project, escaping values is a good security habit.
-
-## Why In-Memory Sessions Were Used
-
-The backend stores sessions in memory using a `Set`.
-
-This is simple and suitable for a local educational project.
-
-For a production application, a database or external session store would be better because in-memory sessions disappear when the server restarts.
+This keeps the dashboard simpler because it only receives the content it needs to display.
