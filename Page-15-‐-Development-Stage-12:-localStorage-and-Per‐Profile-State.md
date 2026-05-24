@@ -1,7 +1,7 @@
 
 ## What Was Done
 
-The project saves each profile's activity separately using `localStorage`.
+The project saves user actions separately for each profile using `localStorage`.
 
 Each profile stores:
 
@@ -11,43 +11,30 @@ Each profile stores:
 
 ## State Structure
 
-    {
-      watchedIds: [],
-      likedIds: [],
-      myListIds: []
-    }
+```js
+{
+  watchedIds: [],
+  likedIds: [],
+  myListIds: []
+}
+```
 
-## Why localStorage Was Used
+## What localStorage Stores
 
-`localStorage` allows the browser to save data even after the page refreshes.
+`localStorage` stores user activity only.
 
-It was a good choice for this project because:
+It does not store the full content catalog or the full profile list.
 
-- The stored data is small.
-- No database was required.
-- It works directly in the browser.
-- It is simple to use with JavaScript.
+The content and profiles come from the backend API:
 
-## Why Each Profile Has a Separate Storage Key
+- `/api/content`
+- `/api/personas`
 
-Each profile uses a different storage key.
+## Why This Split Was Used
 
-Examples:
+This keeps responsibilities clear:
 
-- `streamflix_persona_roi`
-- `streamflix_persona_dan`
-- `streamflix_persona_guest`
+- The server provides base data.
+- The browser saves personal user activity.
 
-This prevents one user's data from affecting another user's data.
-
-For example, Roi can like a movie without that movie appearing liked for Dan.
-
-## Why IDs Are Stored Instead of Full Objects
-
-The app stores only content IDs, not full content objects.
-
-This is better because:
-
-- It saves storage space.
-- It avoids duplicating catalog data.
-- If the title data changes later, the saved ID still points to the updated item.
+This is a simple and effective structure for the project because user actions remain saved after refresh, while the main content data stays organized in JSON files.
