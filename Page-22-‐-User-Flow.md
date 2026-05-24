@@ -1,52 +1,56 @@
+
 ## Full User Flow
 
-    User opens StreamFlix
-            ↓
-    Login page
-            ↓
-    Client-side validation
-            ↓
-    Server-side validation
-            ↓
-    Session cookie is created
-            ↓
-    Profile selection screen
-            ↓
-    User selects a profile
-            ↓
-    Main dashboard loads selected persona
-            ↓
-    User browses, searches, likes, watches, and saves content
-            ↓
-    User-specific state is stored in localStorage
-            ↓
-    User can logout
+```text
+User opens StreamFlix
+↓
+Login page loads
+↓
+Client-side validation checks the form
+↓
+Server-side validation checks the login request
+↓
+Server creates a session cookie
+↓
+User is redirected to the profile selection page
+↓
+Profile page requests /api/personas
+↓
+Profiles are rendered dynamically
+↓
+User selects a persona
+↓
+Dashboard opens with ?persona=<id>
+↓
+Dashboard requests /api/content?persona=<id>
+↓
+Server returns persona-specific content
+↓
+Frontend renders rows, cards, search, My List, likes, and watch state
+↓
+User actions are saved in localStorage
+↓
+User can logout
+```
 
 ## Why This Flow Was Used
 
-The flow follows a realistic streaming-platform experience.
+The flow is closer to a real streaming platform.
 
-Most streaming platforms separate account login from profile selection.
+The user first logs in, then selects a profile, then sees content personalized for that profile.
 
-StreamFlix follows the same pattern:
+## Data Flow
 
-- First, the user logs in.
-- Then, the user chooses a profile.
-- Then, the personalized dashboard loads.
+```text
+JSON data
+↓
+Express API
+↓
+Fetch request
+↓
+JavaScript rendering
+↓
+User interface
+```
 
-## How the Selected Profile Affects the App
-
-The selected profile is passed through the URL.
-
-Example:
-
-    interface.html?persona=roi
-
-The dashboard reads this value and uses it to:
-
-- Show the correct profile name.
-- Show the correct avatar.
-- Load the correct localStorage state.
-- Display the correct My List.
-- Display the correct liked titles.
-- Display the correct watched titles.
+This structure makes the project more organized than storing everything directly in the HTML or frontend JavaScript.
