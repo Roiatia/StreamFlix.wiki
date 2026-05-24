@@ -1,3 +1,4 @@
+
 ## What Was Done
 
 A backend server was added using Node.js and Express.
@@ -10,42 +11,44 @@ A backend server was added using Node.js and Express.
 
 The server handles:
 
-- Serving static files.
-- Showing the login page.
-- Receiving login form submissions.
-- Validating login data.
-- Creating sessions.
-- Protecting internal pages.
-- Logging users out.
+- Serving the login page.
+- Serving protected pages.
+- Serving selected static folders.
+- Login validation.
+- Session creation.
+- Logout.
+- Loading JSON data.
+- Returning personas through API routes.
+- Returning persona-specific content through API routes.
+- Creating new profiles in memory.
 
-## Why Express Was Added
+## Static Folders
 
-Before this stage, the project was mainly a frontend application.
+The server exposes only specific static folders:
 
-Adding Express allowed the project to support real server-side behavior, such as processing login requests and protecting pages.
+```js
+app.use('/css', express.static('css'));
+app.use('/js', express.static('js'));
+app.use('/images', express.static('images'));
+app.use('/content-images', express.static('content-images'));
+```
 
-## Why `express.static()` Was Used
+## Why Static Access Was Limited
 
-The project includes many static files:
+The server does not expose the whole project folder anymore.
 
-- HTML files.
-- CSS files.
-- JavaScript files.
-- Images.
+This is better because internal files such as the `data` folder are not directly available from the browser.
 
-`express.static()` allows Express to serve these files to the browser.
+Instead, data is returned only through protected API routes.
 
-## Why `express.urlencoded()` Was Used
+## API Routes
 
-The login form sends data using a normal form POST request.
+The server includes these protected API routes:
 
-The server uses:
+```text
+GET /api/personas
+POST /api/personas
+GET /api/content?persona=<id>
+```
 
-    app.use(express.urlencoded({ extended: false }));
-
-This allows Express to read form fields from `req.body`.
-
-Without this middleware, the server would not easily access:
-
-- `req.body.email`
-- `req.body.password`
+These routes allow the frontend to load profiles, create new profiles, and request content for the selected persona.
